@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/header"
+    tools:context=".RegisterActivity">
+
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+      <ImageView
+          android:layout_width="72dp"
+          android:layout_height="72dp"
+          android:src="@drawable/ic_board"
+          android:contentDescription="@string/app_name" />
+      <TextView
+          android:id="@+id/linkBack" style="@style/Text.Link"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="← Back to login"
+          android:paddingStart="0dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@drawable/bg_panel">
+
+      <TextView
+          style="@style/Text.Title"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Developer Sign Up" />
+
+      <EditText
+          android:id="@+id/inputName"
+          style="@style/Field"
+          android:hint="Full name"
+          android:drawableStart="@drawable/ic_person"
+          android:inputType="textPersonName|textCapWords" />
+
+      <EditText
+          android:id="@+id/inputEmail"
+          style="@style/Field"
+          android:hint="Email"
+          android:drawableStart="@drawable/ic_email"
+          android:inputType="textEmailAddress" />
+
+      <EditText
+          android:id="@+id/inputPassword"
+          style="@style/Field"
+          android:hint="Password"
+          android:drawableStart="@drawable/ic_lock"
+          android:inputType="textPassword" />
+
+      <EditText
+          android:id="@+id/inputConfirm" style="@style/Field"
+          android:hint="Confirm password"
+          android:drawableStart="@drawable/ic_lock"
+          android:inputType="textPassword" />
+
+      <Button android:id="@+id/buttonRegister"
+          style="@style/Button.Primary"
+          android:text="Sign Up" />
+
+      <include layout="@layout/component_loading" />
+    </LinearLayout>
+  </LinearLayout>
+
+  </ScrollView>

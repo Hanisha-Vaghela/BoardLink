@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/header"
+    android:fillViewport="true"
+    tools:context=".ProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_board" />
+
+            <TextView
+                android:id="@+id/linkBack"
+                style="@style/Text.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="0dp"
+                android:text="← Back" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit Profile" />
+
+            <TextView
+                android:id="@+id/textAccount"
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="" />
+
+            <EditText
+                android:id="@+id/inputName"
+                style="@style/Field"
+                android:drawableStart="@drawable/ic_person"
+                android:hint="Full name"
+                android:inputType="textPersonName|textCapWords" />
+
+            <EditText
+                android:id="@+id/inputPhone"
+                style="@style/Field"
+                android:drawableStart="@drawable/ic_person"
+                android:hint="Phone (optional)"
+                android:inputType="phone" />
+
+            <Button
+                android:id="@+id/buttonSave"
+                style="@style/Button.Primary"
+                android:text="Save changes" />
+
+            <include layout="@layout/component_loading" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
