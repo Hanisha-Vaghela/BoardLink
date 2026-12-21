@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#14504C</color>
+    <color name="primary_pressed">#0E3B38</color>
+    <color name="header">#9FCDBF</color>
+    <color name="surface">#E8F5F0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#14403D</color>
+    <color name="text_muted">#6B7F7C</color>
+    <color name="error">#B3261E</color>
 </resources>
