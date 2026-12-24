@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@color/header"
-    tools:context=".RegisterActivity">
+    tools:context=".activities.RegisterActivity">
 
 
   <LinearLayout
@@ -23,7 +23,7 @@
       <ImageView
           android:layout_width="72dp"
           android:layout_height="72dp"
-          android:src="@drawable/ic_board"
+          android:src="@drawable/logo_icon"
           android:contentDescription="@string/app_name" />
       <TextView
           android:id="@+id/linkBack" style="@style/Text.Link"

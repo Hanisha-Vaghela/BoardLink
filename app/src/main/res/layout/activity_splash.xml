@@ -9,12 +9,12 @@
     android:background="@color/header"
     android:gravity="center"
     android:orientation="vertical"
-    tools:context=".SplashActivity">
+    tools:context=".activities.SplashActivity">
 
     <ImageView
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:src="@drawable/ic_board"
+        android:src="@drawable/logo_icon"
         android:contentDescription="@string/app_name" />
     <TextView
         style="@style/Text.Title"
@@ -23,8 +23,5 @@
         android:text="@string/app_name"
         android:textSize="34sp"
         android:layout_marginTop="12dp"/>
-
-
-
 
 </LinearLayout>
