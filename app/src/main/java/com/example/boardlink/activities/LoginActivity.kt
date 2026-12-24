@@ -2,7 +2,9 @@ package com.example.boardlink.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import com.example.boardlink.databinding.ActivityLoginBinding
+import com.example.boardlink.services.AuthService
 import com.example.boardlink.services.SessionManager
 import com.example.boardlink.utils.Navigator
 import com.example.boardlink.utils.Validator
@@ -23,7 +25,7 @@ class LoginActivity : BaseActivity() {
                 Validator.text(binding.inputEmail), binding.inputPassword.text.toString()
             )
             if (user == null) {
-                toast("Wrong email or password")
+                Toast.makeText(this, "Wrong email or password", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             SessionManager(this).save(user)

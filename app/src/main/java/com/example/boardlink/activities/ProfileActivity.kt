@@ -1,6 +1,7 @@
 package com.example.boardlink.activities
 
 import android.os.Bundle
+import android.widget.Toast
 import com.example.boardlink.databinding.ActivityProfileBinding
 import com.example.boardlink.services.SessionManager
 import com.example.boardlink.utils.Navigator
@@ -30,7 +31,7 @@ class ProfileActivity : BaseActivity() {
             user.name = Validator.text(binding.inputName)
             user.phone = Validator.text(binding.inputPhone)
             session.save(user)
-            toast("Profile saved")
+            Toast.makeText(this, "Profile saved", Toast.LENGTH_SHORT).show()
             finish()
         }
     }

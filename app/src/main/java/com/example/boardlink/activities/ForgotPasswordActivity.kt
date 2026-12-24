@@ -1,6 +1,7 @@
 package com.example.boardlink.activities
 
 import android.os.Bundle
+import android.widget.Toast
 import com.example.boardlink.databinding.ActivityForgotPasswordBinding
 import com.example.boardlink.utils.Validator
 
@@ -16,7 +17,7 @@ class ForgotPasswordActivity : BaseActivity() {
         binding.buttonReset.setOnClickListener {
             if (!Validator.email(binding.inputEmail)) return@setOnClickListener
             // Firebase will send the real email in a later step.
-            toast("Demo only: no email is sent yet")
+            Toast.makeText(this,"Demo only: no email is sent yet", Toast.LENGTH_SHORT).show()
         }
     }
 }
