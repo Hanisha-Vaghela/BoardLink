@@ -1,21 +1,43 @@
 package com.example.boardlink.activities
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.example.boardlink.R
+import com.example.boardlink.databinding.ActivityDeveloperDashboardBinding
+import com.example.boardlink.utils.Nav
 
 class DeveloperDashboardActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDeveloperDashboardBinding
+    private val menuItems = listOf("Boards", "Requests", "Bookings")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_developer_dashboard)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityDeveloperDashboardBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.buttonProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
+        binding.buttonLogout.setOnClickListener { Nav.logout(this) }
+
+        for (item in menuItems) {
+            val button = Button(this)
+            button.text = item
+            button.setOnClickListener { showEmpty(item) }
+            binding.menuBar.addView(button)
+        }
+        showEmpty(menuItems[0])
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Nav.checkRole(this, "DEVELOPER")
+        Nav.showWelcome(binding.textWelcome)
+    }
+
+    private fun showEmpty(item: String) {
+        binding.textEmpty.text = "No ${item.lowercase()} yet"
     }
 }

@@ -76,7 +76,10 @@
                 style="@style/Button.Primary"
                 android:text="Save changes" />
 
-            <include layout="@layout/component_loading" />
+            <include
+                android:id="@+id/loadingView"
+                layout="@layout/component_loading" />
+
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

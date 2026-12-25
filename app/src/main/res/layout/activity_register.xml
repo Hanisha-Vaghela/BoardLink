@@ -78,7 +78,10 @@
           style="@style/Button.Primary"
           android:text="Sign Up" />
 
-      <include layout="@layout/component_loading" />
+      <include
+          android:id="@+id/loadingView"
+          layout="@layout/component_loading" />
+
     </LinearLayout>
   </LinearLayout>
 

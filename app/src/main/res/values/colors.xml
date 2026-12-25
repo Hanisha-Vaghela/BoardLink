@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
     <color name="primary">#14504C</color>
     <color name="primary_pressed">#0E3B38</color>
     <color name="header">#9FCDBF</color>
