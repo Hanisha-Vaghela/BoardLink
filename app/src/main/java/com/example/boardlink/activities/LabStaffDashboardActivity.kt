@@ -33,7 +33,7 @@ class LabStaffDashboardActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        Nav.checkRole(this, "LAB_STAFF")
+        Nav.checkRole(this, "LAB_STAFF",binding.textWelcome)
         Nav.showWelcome(binding.textWelcome)
     }
 

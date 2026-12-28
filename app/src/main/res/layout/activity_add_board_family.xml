@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/header"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".activities.AddBoardFamilyActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Board Family" />
+
+            <TextView
+                android:id="@+id/linkBack"
+                style="@style/Text.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="0dp"
+                android:text="← Back" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <EditText
+                android:id="@+id/inputName"
+                style="@style/Field"
+                android:layout_marginTop="0dp"
+                android:hint="Board family name (e.g. Arduino)"
+                android:inputType="textCapWords"
+                android:maxLength="40" />
+
+            <EditText
+                android:id="@+id/inputModel"
+                style="@style/Field"
+                android:hint="Model (e.g. Uno R3)"
+                android:inputType="textCapWords"
+                android:maxLength="40" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Protocol" />
+
+            <Spinner
+                android:id="@+id/spinnerProtocol"
+                style="@style/Dropdown" />
+
+            <EditText
+                android:id="@+id/inputDescription"
+                style="@style/Field"
+                android:layout_height="110dp"
+                android:gravity="top"
+                android:hint="Description"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="200"
+                android:paddingTop="14dp"
+                android:singleLine="false" />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Availability" />
+
+            <Spinner
+                android:id="@+id/spinnerAvailability"
+                style="@style/Dropdown" />
+
+            <Button
+                android:id="@+id/buttonSave"
+                style="@style/Button.Primary"
+                android:text="Save board family" />
+
+            <include
+                android:id="@+id/loadingView"
+                layout="@layout/component_loading" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

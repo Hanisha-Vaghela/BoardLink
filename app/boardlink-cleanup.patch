@@ -1,0 +1,945 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 5961931..e19d1dd 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -38,14 +38,11 @@ android {
+ dependencies {
+ 
+ //    firebase
+-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
++    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+     implementation("com.google.firebase:firebase-auth")
+     implementation("com.google.firebase:firebase-firestore")
+-    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+ 
+-    implementation(libs.androidx.activity.ktx)
+     implementation(libs.androidx.appcompat)
+-    implementation(libs.androidx.constraintlayout)
+     implementation(libs.androidx.core.ktx)
+     implementation(libs.material)
+     testImplementation(libs.junit)
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 9650659..da0a062 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -25,10 +25,6 @@
+         <activity
+             android:name=".activities.LabStaffDashboardActivity"
+             android:exported="false" />
+-        <activity
+-            android:name=".activities.MainActivity"
+-            android:exported="false"
+-            android:windowSoftInputMode="adjustResize" />
+         <activity
+             android:name=".activities.RegisterActivity"
+             android:exported="false"
+@@ -49,14 +45,6 @@
+             android:name=".activities.DeveloperDashboardActivity"
+             android:exported="false"
+             android:windowSoftInputMode="adjustResize" />
+-        <activity
+-            android:name=".activities.BaseDashboardActivity"
+-            android:exported="false"
+-            android:windowSoftInputMode="adjustResize" />
+-        <activity
+-            android:name=".activities.BaseActivity"
+-            android:exported="false"
+-            android:windowSoftInputMode="adjustResize" />
+         <activity
+             android:name=".activities.AdminDashboardActivity"
+             android:exported="false"
+diff --git a/app/src/main/java/com/example/boardlink/activities/AdminDashboardActivity.kt b/app/src/main/java/com/example/boardlink/activities/AdminDashboardActivity.kt
+index 2f7c1d5..c720208 100644
+--- a/app/src/main/java/com/example/boardlink/activities/AdminDashboardActivity.kt
++++ b/app/src/main/java/com/example/boardlink/activities/AdminDashboardActivity.kt
+@@ -1,9 +1,7 @@
+ package com.example.boardlink.activities
+ 
+-import android.content.Intent
+ import android.os.Bundle
+ import android.view.View
+-import android.widget.Button
+ import androidx.appcompat.app.AppCompatActivity
+ import androidx.core.widget.doAfterTextChanged
+ import androidx.recyclerview.widget.LinearLayoutManager
+@@ -12,6 +10,7 @@ import com.example.boardlink.databinding.ActivityAdminDashboardBinding
+ import com.example.boardlink.models.UserItem
+ import com.example.boardlink.utils.Nav
+ import com.example.boardlink.utils.SeedData
++import com.example.boardlink.utils.addMenuButtons
+ import com.example.boardlink.utils.toast
+ import com.google.firebase.auth.FirebaseAuth
+ import com.google.firebase.firestore.FirebaseFirestore
+@@ -36,28 +35,19 @@ class AdminDashboardActivity : AppCompatActivity() {
+         binding.recyclerUsers.layoutManager = LinearLayoutManager(this)
+         binding.recyclerUsers.adapter = adapter
+ 
+-        binding.buttonProfile.setOnClickListener {
+-            startActivity(Intent(this, ProfileActivity::class.java))
+-        }
+-        binding.buttonLogout.setOnClickListener { Nav.logout(this) }
++        Nav.setupHeader(this, binding.buttonProfile, binding.buttonLogout)
+         binding.inputSearch.doAfterTextChanged { refresh() }
+ 
+-        for (item in menuItems) {
+-            val button = Button(this)
+-            button.text = item
+-            button.setOnClickListener {
+-                currentTab = item
+-                refresh()
+-            }
+-            binding.menuBar.addView(button)
++        binding.menuBar.addMenuButtons(menuItems) {
++            currentTab = it
++            refresh()
+         }
+         refresh()
+     }
+ 
+     override fun onStart() {
+         super.onStart()
+-        Nav.checkRole(this, "ADMIN")
+-        Nav.showWelcome(binding.textWelcome)
++        Nav.checkRole(this, "ADMIN", binding.textWelcome)
+         loadUsers()
+     }
+ 
+diff --git a/app/src/main/java/com/example/boardlink/activities/BaseActivity.kt b/app/src/main/java/com/example/boardlink/activities/BaseActivity.kt
+deleted file mode 100644
+index d717536..0000000
+--- a/app/src/main/java/com/example/boardlink/activities/BaseActivity.kt
++++ /dev/null
+@@ -1,21 +0,0 @@
+-package com.example.boardlink.activities
+-
+-import android.os.Bundle
+-import androidx.activity.enableEdgeToEdge
+-import androidx.appcompat.app.AppCompatActivity
+-import androidx.core.view.ViewCompat
+-import androidx.core.view.WindowInsetsCompat
+-import com.example.boardlink.R
+-
+-open class BaseActivity : AppCompatActivity() {
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        enableEdgeToEdge()
+-        setContentView(R.layout.activity_base)
+-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+-            insets
+-        }
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/com/example/boardlink/activities/BaseDashboardActivity.kt b/app/src/main/java/com/example/boardlink/activities/BaseDashboardActivity.kt
+deleted file mode 100644
+index 8cea239..0000000
+--- a/app/src/main/java/com/example/boardlink/activities/BaseDashboardActivity.kt
++++ /dev/null
+@@ -1,21 +0,0 @@
+-package com.example.boardlink.activities
+-
+-import android.os.Bundle
+-import androidx.activity.enableEdgeToEdge
+-import androidx.appcompat.app.AppCompatActivity
+-import androidx.core.view.ViewCompat
+-import androidx.core.view.WindowInsetsCompat
+-import com.example.boardlink.R
+-
+-class BaseDashboardActivity : AppCompatActivity() {
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        enableEdgeToEdge()
+-        setContentView(R.layout.activity_base_dashboard)
+-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+-            insets
+-        }
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/com/example/boardlink/activities/DeveloperDashboardActivity.kt b/app/src/main/java/com/example/boardlink/activities/DeveloperDashboardActivity.kt
+index 6e16664..4c584a2 100644
+--- a/app/src/main/java/com/example/boardlink/activities/DeveloperDashboardActivity.kt
++++ b/app/src/main/java/com/example/boardlink/activities/DeveloperDashboardActivity.kt
+@@ -1,43 +1,5 @@
+ package com.example.boardlink.activities
+ 
+-import android.content.Intent
+-import android.os.Bundle
+-import android.widget.Button
+-import androidx.appcompat.app.AppCompatActivity
+-import com.example.boardlink.databinding.ActivityDeveloperDashboardBinding
+-import com.example.boardlink.utils.Nav
+-
+-class DeveloperDashboardActivity : AppCompatActivity() {
+-
+-    private lateinit var binding: ActivityDeveloperDashboardBinding
+-    private val menuItems = listOf("Boards", "Requests", "Bookings")
+-
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        binding = ActivityDeveloperDashboardBinding.inflate(layoutInflater)
+-        setContentView(binding.root)
+-
+-        binding.buttonProfile.setOnClickListener {
+-            startActivity(Intent(this, ProfileActivity::class.java))
+-        }
+-        binding.buttonLogout.setOnClickListener { Nav.logout(this) }
+-
+-        for (item in menuItems) {
+-            val button = Button(this)
+-            button.text = item
+-            button.setOnClickListener { showEmpty(item) }
+-            binding.menuBar.addView(button)
+-        }
+-        showEmpty(menuItems[0])
+-    }
+-
+-    override fun onStart() {
+-        super.onStart()
+-        Nav.checkRole(this, "DEVELOPER")
+-        Nav.showWelcome(binding.textWelcome)
+-    }
+-
+-    private fun showEmpty(item: String) {
+-        binding.textEmpty.text = "No ${item.lowercase()} yet"
+-    }
+-}
+\ No newline at end of file
++class DeveloperDashboardActivity : StaffDashboardActivity(
++    "DEVELOPER", "Developer Dashboard", listOf("Boards", "Requests", "Bookings")
++)
+diff --git a/app/src/main/java/com/example/boardlink/activities/ForgotPasswordActivity.kt b/app/src/main/java/com/example/boardlink/activities/ForgotPasswordActivity.kt
+index 1d471e6..a07a3ec 100644
+--- a/app/src/main/java/com/example/boardlink/activities/ForgotPasswordActivity.kt
++++ b/app/src/main/java/com/example/boardlink/activities/ForgotPasswordActivity.kt
+@@ -1,9 +1,9 @@
+ package com.example.boardlink.activities
+ 
+ import android.os.Bundle
+-import android.util.Patterns
+ import androidx.appcompat.app.AppCompatActivity
+ import com.example.boardlink.databinding.ActivityForgotPasswordBinding
++import com.example.boardlink.utils.Validator
+ import com.example.boardlink.utils.show
+ import com.example.boardlink.utils.toast
+ import com.google.firebase.auth.FirebaseAuth
+@@ -20,11 +20,8 @@ class ForgotPasswordActivity : AppCompatActivity() {
+         binding.linkBack.setOnClickListener { finish() }
+ 
+         binding.buttonReset.setOnClickListener {
+-            val email = binding.inputEmail.text.toString().trim()
+-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+-                binding.inputEmail.error = "Enter a valid email"
+-                return@setOnClickListener
+-            }
++            if (!Validator.email(binding.inputEmail)) return@setOnClickListener
++            val email = Validator.text(binding.inputEmail)
+             setBusy(true)
+             FirebaseAuth.getInstance().sendPasswordResetEmail(email)
+                 .addOnSuccessListener {
+diff --git a/app/src/main/java/com/example/boardlink/activities/LabStaffDashboardActivity.kt b/app/src/main/java/com/example/boardlink/activities/LabStaffDashboardActivity.kt
+index 7618577..42cb557 100644
+--- a/app/src/main/java/com/example/boardlink/activities/LabStaffDashboardActivity.kt
++++ b/app/src/main/java/com/example/boardlink/activities/LabStaffDashboardActivity.kt
+@@ -1,43 +1,5 @@
+ package com.example.boardlink.activities
+ 
+-import android.content.Intent
+-import android.os.Bundle
+-import android.widget.Button
+-import androidx.appcompat.app.AppCompatActivity
+-import com.example.boardlink.databinding.ActivityLabStaffDashboardBinding
+-import com.example.boardlink.utils.Nav
+-
+-class LabStaffDashboardActivity : AppCompatActivity() {
+-
+-    private lateinit var binding: ActivityLabStaffDashboardBinding
+-    private val menuItems = listOf("Requests", "Inventory", "Issues")
+-
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        binding = ActivityLabStaffDashboardBinding.inflate(layoutInflater)
+-        setContentView(binding.root)
+-
+-        binding.buttonProfile.setOnClickListener {
+-            startActivity(Intent(this, ProfileActivity::class.java))
+-        }
+-        binding.buttonLogout.setOnClickListener { Nav.logout(this) }
+-
+-        for (item in menuItems) {
+-            val button = Button(this)
+-            button.text = item
+-            button.setOnClickListener { showEmpty(item) }
+-            binding.menuBar.addView(button)
+-        }
+-        showEmpty(menuItems[0])
+-    }
+-
+-    override fun onStart() {
+-        super.onStart()
+-        Nav.checkRole(this, "LAB_STAFF")
+-        Nav.showWelcome(binding.textWelcome)
+-    }
+-
+-    private fun showEmpty(item: String) {
+-        binding.textEmpty.text = "No ${item.lowercase()} yet"
+-    }
+-}
+\ No newline at end of file
++class LabStaffDashboardActivity : StaffDashboardActivity(
++    "LAB_STAFF", "Lab Staff Dashboard", listOf("Requests", "Inventory", "Issues")
++)
+diff --git a/app/src/main/java/com/example/boardlink/activities/MainActivity.kt b/app/src/main/java/com/example/boardlink/activities/MainActivity.kt
+deleted file mode 100644
+index cbcabdd..0000000
+--- a/app/src/main/java/com/example/boardlink/activities/MainActivity.kt
++++ /dev/null
+@@ -1,21 +0,0 @@
+-package com.example.boardlink.activities
+-
+-import android.os.Bundle
+-import androidx.activity.enableEdgeToEdge
+-import androidx.appcompat.app.AppCompatActivity
+-import androidx.core.view.ViewCompat
+-import androidx.core.view.WindowInsetsCompat
+-import com.example.boardlink.R
+-
+-class MainActivity : AppCompatActivity() {
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-        enableEdgeToEdge()
+-        setContentView(R.layout.activity_main)
+-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+-            insets
+-        }
+-    }
+-}
+\ No newline at end of file
+diff --git a/app/src/main/java/com/example/boardlink/activities/RegisterActivity.kt b/app/src/main/java/com/example/boardlink/activities/RegisterActivity.kt
+index fac314f..fe413b2 100644
+--- a/app/src/main/java/com/example/boardlink/activities/RegisterActivity.kt
++++ b/app/src/main/java/com/example/boardlink/activities/RegisterActivity.kt
+@@ -1,10 +1,10 @@
+ package com.example.boardlink.activities
+ 
+ import android.os.Bundle
+-import android.util.Patterns
+ import androidx.appcompat.app.AppCompatActivity
+ import com.example.boardlink.databinding.ActivityRegisterBinding
+ import com.example.boardlink.utils.Nav
++import com.example.boardlink.utils.Validator
+ import com.example.boardlink.utils.show
+ import com.example.boardlink.utils.toast
+ import com.google.firebase.auth.FirebaseAuth
+@@ -25,34 +25,28 @@ class RegisterActivity : AppCompatActivity() {
+         binding.linkBack.setOnClickListener { finish() }
+         binding.buttonRegister.setOnClickListener { register() }
+     }
++
+     private fun setBusy(busy: Boolean) {
+         binding.buttonRegister.isEnabled = !busy
+         binding.loadingView.root.show(busy)
+     }
++
+     private fun register() {
+         val name = binding.inputName.text.toString().trim()
+-        val email = binding.inputEmail.text.toString().trim().lowercase()
+-        val password = binding.inputPassword.text.toString()
+-        val confirm = binding.inputConfirm.text.toString()
+ 
+         if (name.isEmpty()) {
+             binding.inputName.error = "Enter your name"
+             return
+         }
+-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+-            binding.inputEmail.error = "Enter a valid email"
+-            return
+-        }
+-        if (password.length < 6) {
+-            binding.inputPassword.error = "At least 6 characters"
+-            return
+-        }
+-        if (password != confirm) {
+-            binding.inputConfirm.error = "Passwords do not match"
+-            return
+-        }
++        if (!Validator.email(binding.inputEmail) ||
++            !Validator.password(binding.inputPassword) ||
++            !Validator.matches(binding.inputConfirm, binding.inputPassword)
++        ) return
+ 
+-        binding.buttonRegister.isEnabled = false
++        val email = Validator.text(binding.inputEmail).lowercase()
++        val password = binding.inputPassword.text.toString()
++
++        setBusy(true)
+ 
+         // Step 1: create the login account
+         auth.createUserWithEmailAndPassword(email, password)
+@@ -74,13 +68,12 @@ class RegisterActivity : AppCompatActivity() {
+                     }
+                     .addOnFailureListener { e ->
+                         firebaseUser.delete() // remove the half-created account
+-                        binding.buttonRegister.isEnabled = true
++                        setBusy(false)
+                         toast("Could not save profile: ${e.message}")
+                     }
+             }
+-
+             .addOnFailureListener { e ->
+-                binding.buttonRegister.isEnabled = true
++                setBusy(false)
+                 toast("Register failed: ${e.message}")
+             }
+     }
+diff --git a/app/src/main/java/com/example/boardlink/activities/StaffDashboardActivity.kt b/app/src/main/java/com/example/boardlink/activities/StaffDashboardActivity.kt
+new file mode 100644
+index 0000000..8963681
+--- /dev/null
++++ b/app/src/main/java/com/example/boardlink/activities/StaffDashboardActivity.kt
+@@ -0,0 +1,40 @@
++package com.example.boardlink.activities
++
++import android.os.Bundle
++import androidx.appcompat.app.AppCompatActivity
++import com.example.boardlink.databinding.ActivityStaffDashboardBinding
++import com.example.boardlink.utils.Nav
++import com.example.boardlink.utils.addMenuButtons
++
++/**
++ * Shared screen for the Developer and Lab Staff dashboards.
++ * They look the same; only the role, title and menu items are different.
++ */
++abstract class StaffDashboardActivity(
++    private val role: String,
++    private val title: String,
++    private val menuItems: List<String>
++) : AppCompatActivity() {
++
++    private lateinit var binding: ActivityStaffDashboardBinding
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        binding = ActivityStaffDashboardBinding.inflate(layoutInflater)
++        setContentView(binding.root)
++
++        binding.textTitle.text = title
++        Nav.setupHeader(this, binding.buttonProfile, binding.buttonLogout)
++        binding.menuBar.addMenuButtons(menuItems) { showEmpty(it) }
++        showEmpty(menuItems[0])
++    }
++
++    override fun onStart() {
++        super.onStart()
++        Nav.checkRole(this, role, binding.textWelcome)
++    }
++
++    private fun showEmpty(item: String) {
++        binding.textEmpty.text = "No ${item.lowercase()} yet"
++    }
++}
+diff --git a/app/src/main/java/com/example/boardlink/adapters/RecordAdapter.kt b/app/src/main/java/com/example/boardlink/adapters/RecordAdapter.kt
+deleted file mode 100644
+index 5a54386..0000000
+--- a/app/src/main/java/com/example/boardlink/adapters/RecordAdapter.kt
++++ /dev/null
+@@ -1,23 +0,0 @@
+-//package com.example.boardlink.adapters
+-//
+-//import android.content.Context
+-//import android.view.LayoutInflater
+-//import android.view.View
+-//import android.view.ViewGroup
+-//import android.widget.ArrayAdapter
+-//import com.example.boardlink.databinding.ItemRecordBinding
+-//import com.example.boardlink.models.Record
+-//
+-//class RecordAdapter(context: Context, records: List<Record>) :
+-//    ArrayAdapter<Record>(context, 0, records) {
+-//
+-//    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+-//        val binding = convertView?.tag as? ItemRecordBinding
+-//            ?: ItemRecordBinding.inflate(LayoutInflater.from(context), parent, false)
+-//                .also { it.root.tag = it }
+-//        val record = getItem(position)!!
+-//        binding.itemTitle.text = record.title
+-//        binding.itemSubtitle.text = record.subtitle
+-//        return binding.root
+-//    }
+-//}
+diff --git a/app/src/main/java/com/example/boardlink/models/Record.kt b/app/src/main/java/com/example/boardlink/models/Record.kt
+deleted file mode 100644
+index bcada8c..0000000
+--- a/app/src/main/java/com/example/boardlink/models/Record.kt
++++ /dev/null
+@@ -1,4 +0,0 @@
+-package com.example.boardlink.models
+-
+-/** One row in a dashboard list. */
+-data class Record(val title: String, val subtitle: String)
+diff --git a/app/src/main/java/com/example/boardlink/models/Role.kt b/app/src/main/java/com/example/boardlink/models/Role.kt
+deleted file mode 100644
+index 57936b2..0000000
+--- a/app/src/main/java/com/example/boardlink/models/Role.kt
++++ /dev/null
+@@ -1,3 +0,0 @@
+-package com.example.boardlink.models
+-
+-enum class Role { ADMIN, DEVELOPER, LAB_STAFF }
+diff --git a/app/src/main/java/com/example/boardlink/models/User.kt b/app/src/main/java/com/example/boardlink/models/User.kt
+deleted file mode 100644
+index 694065e..0000000
+--- a/app/src/main/java/com/example/boardlink/models/User.kt
++++ /dev/null
+@@ -1,5 +0,0 @@
+-package com.example.boardlink.models
+-
+-class User(var name: String, val email: String, val role: Role) {
+-    var phone: String = ""
+-}
+diff --git a/app/src/main/java/com/example/boardlink/services/AuthService.kt b/app/src/main/java/com/example/boardlink/services/AuthService.kt
+deleted file mode 100644
+index 2691a17..0000000
+--- a/app/src/main/java/com/example/boardlink/services/AuthService.kt
++++ /dev/null
+@@ -1,39 +0,0 @@
+-package com.example.boardlink.services
+-
+-import com.example.boardlink.models.Role
+-import com.example.boardlink.models.User
+-import java.util.Locale
+-
+-/**
+- * Temporary in-memory accounts so the screens can be tested.
+- * Replace with Firebase Authentication later. Registered accounts are lost when the app closes.
+- */
+-object AuthService {
+-    private val users = HashMap<String, User>()
+-    private val passwords = HashMap<String, String>()
+-
+-    init {
+-        add(User("Demo Admin", "admin@boardlink.test", Role.ADMIN), "Test@123")
+-        add(User("Demo Developer", "dev@boardlink.test", Role.DEVELOPER), "Test@123")
+-        add(User("Demo Lab Staff", "lab@boardlink.test", Role.LAB_STAFF), "Test@123")
+-    }
+-
+-    private fun key(email: String) = email.trim().lowercase(Locale.ROOT)
+-
+-    private fun add(user: User, password: String) {
+-        users[key(user.email)] = user
+-        passwords[key(user.email)] = password
+-    }
+-
+-    /** Returns the user, or null if the email or password is wrong. */
+-    fun login(email: String, password: String): User? =
+-        if (password == passwords[key(email)]) users[key(email)] else null
+-
+-    /** Public registration always creates a developer. Returns null if the email is taken. */
+-    fun register(name: String, email: String, password: String): User? {
+-        if (users.containsKey(key(email))) return null
+-        val user = User(name, key(email), Role.DEVELOPER)
+-        add(user, password)
+-        return user
+-    }
+-}
+diff --git a/app/src/main/java/com/example/boardlink/services/SessionManager.kt b/app/src/main/java/com/example/boardlink/services/SessionManager.kt
+deleted file mode 100644
+index d6d3920..0000000
+--- a/app/src/main/java/com/example/boardlink/services/SessionManager.kt
++++ /dev/null
+@@ -1,34 +0,0 @@
+-package com.example.boardlink.services
+-
+-import android.content.Context
+-import com.example.boardlink.models.Role
+-import com.example.boardlink.models.User
+-
+-/** Remembers who is logged in, so the app can restore the session. */
+-class SessionManager(context: Context) {
+-    private val prefs = context.getSharedPreferences("session", Context.MODE_PRIVATE)
+-
+-    fun save(user: User) {
+-        prefs.edit()
+-            .putString("name", user.name)
+-            .putString("email", user.email)
+-            .putString("phone", user.phone)
+-            .putString("role", user.role.name)
+-            .apply()
+-    }
+-
+-    /** The logged-in user, or null if nobody is logged in. */
+-    val user: User?
+-        get() {
+-            val role = prefs.getString("role", null) ?: return null
+-            return User(
+-                prefs.getString("name", "") ?: "",
+-                prefs.getString("email", "") ?: "",
+-                Role.valueOf(role)
+-            ).also { it.phone = prefs.getString("phone", "") ?: "" }
+-        }
+-
+-    fun clear() {
+-        prefs.edit().clear().apply()
+-    }
+-}
+diff --git a/app/src/main/java/com/example/boardlink/utils/Navigator.kt b/app/src/main/java/com/example/boardlink/utils/Navigator.kt
+index c0b606c..1d9c06f 100644
+--- a/app/src/main/java/com/example/boardlink/utils/Navigator.kt
++++ b/app/src/main/java/com/example/boardlink/utils/Navigator.kt
+@@ -4,12 +4,15 @@ import android.app.Activity
+ import android.content.Context
+ import android.content.Intent
+ import android.view.View
++import android.widget.Button
++import android.widget.LinearLayout
+ import android.widget.TextView
+ import android.widget.Toast
+ import com.example.boardlink.activities.AdminDashboardActivity
+ import com.example.boardlink.activities.DeveloperDashboardActivity
+ import com.example.boardlink.activities.LabStaffDashboardActivity
+ import com.example.boardlink.activities.LoginActivity
++import com.example.boardlink.activities.ProfileActivity
+ import com.google.firebase.auth.FirebaseAuth
+ import com.google.firebase.firestore.FirebaseFirestore
+ 
+@@ -21,6 +24,16 @@ fun View.show(visible: Boolean) {
+     visibility = if (visible) View.VISIBLE else View.GONE
+ }
+ 
++/** Adds one button per item to a menu bar. */
++fun LinearLayout.addMenuButtons(items: List<String>, onClick: (String) -> Unit) {
++    for (item in items) {
++        val button = Button(context)
++        button.text = item
++        button.setOnClickListener { onClick(item) }
++        addView(button)
++    }
++}
++
+ object Nav {
+ 
+     private fun open(from: Activity, target: Class<*>) {
+@@ -45,8 +58,17 @@ object Nav {
+         goToLogin(from)
+     }
+ 
+-    /** Call from a dashboard. Sends the user away if the role is wrong or the account is disabled. */
+-    fun checkRole(from: Activity, expectedRole: String) {
++    /** Profile and Logout links shared by every dashboard. */
++    fun setupHeader(from: Activity, profile: View, logout: View) {
++        profile.setOnClickListener { from.startActivity(Intent(from, ProfileActivity::class.java)) }
++        logout.setOnClickListener { logout(from) }
++    }
++
++    /**
++     * Call from a dashboard. Shows "Welcome, <name>" and sends the user away
++     * if the role is wrong or the account is disabled (one Firestore read for both).
++     */
++    fun checkRole(from: Activity, expectedRole: String, welcome: TextView) {
+         val user = FirebaseAuth.getInstance().currentUser
+         if (user == null) {
+             goToLogin(from)
+@@ -54,6 +76,7 @@ object Nav {
+         }
+         FirebaseFirestore.getInstance().collection("users").document(user.uid).get()
+             .addOnSuccessListener { doc ->
++                welcome.text = "Welcome, ${doc.getString("name") ?: ""}"
+                 val role = doc.getString("role")
+                 val status = doc.getString("status")
+                 if (role == null || status == "DISABLED") {
+@@ -64,13 +87,4 @@ object Nav {
+             }
+             .addOnFailureListener { e -> from.toast("Error: ${e.message}") }
+     }
+-
+-    /** Shows "Welcome, <name>" in a TextView. */
+-    fun showWelcome(view: TextView) {
+-        val user = FirebaseAuth.getInstance().currentUser ?: return
+-        FirebaseFirestore.getInstance().collection("users").document(user.uid).get()
+-            .addOnSuccessListener { doc ->
+-                view.text = "Welcome, ${doc.getString("name") ?: ""}"
+-            }
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/app/src/main/java/com/example/boardlink/utils/Validator.kt b/app/src/main/java/com/example/boardlink/utils/Validator.kt
+index 0f64772..a4327fb 100644
+--- a/app/src/main/java/com/example/boardlink/utils/Validator.kt
++++ b/app/src/main/java/com/example/boardlink/utils/Validator.kt
+@@ -3,12 +3,10 @@ package com.example.boardlink.utils
+ import android.util.Patterns
+ import android.widget.EditText
+ 
++/** Each check shows an error on the field and returns false when it fails. */
+ object Validator {
+     fun text(field: EditText): String = field.text.toString().trim()
+ 
+-    fun required(field: EditText): Boolean =
+-        text(field).isNotEmpty() || fail(field, "This field is required")
+-
+     fun email(field: EditText): Boolean =
+         Patterns.EMAIL_ADDRESS.matcher(text(field)).matches() || fail(field, "Enter a valid email")
+ 
+@@ -18,7 +16,6 @@ object Validator {
+     fun matches(field: EditText, other: EditText): Boolean =
+         field.text.toString() == other.text.toString() || fail(field, "Passwords do not match")
+ 
+-    /** Shows the error on the field and returns false. */
+     private fun fail(field: EditText, message: String): Boolean {
+         field.error = message
+         field.requestFocus()
+diff --git a/app/src/main/res/drawable/ic_board.xml b/app/src/main/res/drawable/ic_board.xml
+deleted file mode 100644
+index e9675dc..0000000
+--- a/app/src/main/res/drawable/ic_board.xml
++++ /dev/null
+@@ -1,4 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="72dp" android:height="72dp" android:viewportWidth="24" android:viewportHeight="24">
+-    <path android:fillColor="#111111" android:pathData="M7,7h10v10H7zM9,2h2v4H9zM13,2h2v4h-2zM9,18h2v4H9zM13,18h2v4h-2zM2,9h4v2H2zM2,13h4v2H2zM18,9h4v2h-4zM18,13h4v2h-4z"/>
+-</vector>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_base.xml b/app/src/main/res/layout/activity_base.xml
+deleted file mode 100644
+index e94d6aa..0000000
+--- a/app/src/main/res/layout/activity_base.xml
++++ /dev/null
+@@ -1,11 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout
+-    xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+-    android:id="@+id/main"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    tools:context=".activities.BaseActivity">
+-
+-  </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_base_dashboard.xml b/app/src/main/res/layout/activity_base_dashboard.xml
+deleted file mode 100644
+index f602edf..0000000
+--- a/app/src/main/res/layout/activity_base_dashboard.xml
++++ /dev/null
+@@ -1,11 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout
+-    xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+-    android:id="@+id/main"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    tools:context=".activities.BaseDashboardActivity">
+-
+-  </androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_developer_dashboard.xml b/app/src/main/res/layout/activity_developer_dashboard.xml
+deleted file mode 100644
+index 8b31ca9..0000000
+--- a/app/src/main/res/layout/activity_developer_dashboard.xml
++++ /dev/null
+@@ -1,88 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    android:background="@color/header"
+-    android:fitsSystemWindows="true"
+-    android:orientation="vertical"
+-    tools:context=".activities.DeveloperDashboardActivity">
+-
+-  <LinearLayout
+-      android:layout_width="match_parent"
+-      android:layout_height="wrap_content"
+-      android:orientation="vertical"
+-      android:padding="20dp">
+-
+-    <TextView
+-        style="@style/Text.Title"
+-        android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        android:text="Developer Dashboard" />
+-
+-    <TextView
+-        android:id="@+id/textWelcome"
+-        style="@style/Text.Body"
+-        android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        android:textColor="@color/text_dark" />
+-
+-    <LinearLayout
+-        android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        android:orientation="horizontal">
+-
+-      <TextView
+-          android:id="@+id/buttonProfile"
+-          style="@style/Text.Link"
+-          android:layout_width="wrap_content"
+-          android:layout_height="wrap_content"
+-          android:paddingStart="0dp"
+-          android:text="Profile" />
+-
+-      <TextView
+-          android:id="@+id/buttonLogout"
+-          style="@style/Text.Link"
+-          android:layout_width="wrap_content"
+-          android:layout_height="wrap_content"
+-          android:text="Logout" />
+-    </LinearLayout>
+-  </LinearLayout>
+-
+-  <LinearLayout
+-      android:layout_width="match_parent"
+-      android:layout_height="0dp"
+-      android:layout_weight="1"
+-      android:background="@drawable/bg_panel"
+-      android:orientation="vertical"
+-      android:paddingTop="16dp">
+-
+-    <HorizontalScrollView
+-        android:layout_width="match_parent"
+-        android:layout_height="wrap_content"
+-        android:scrollbars="none">
+-
+-      <LinearLayout
+-          android:id="@+id/menuBar"
+-          android:layout_width="wrap_content"
+-          android:layout_height="wrap_content"
+-          android:orientation="horizontal"
+-          android:paddingStart="12dp"
+-          android:paddingEnd="12dp" />
+-    </HorizontalScrollView>
+-
+-    <FrameLayout
+-        android:layout_width="match_parent"
+-        android:layout_height="0dp"
+-        android:layout_weight="1">
+-
+-      <TextView
+-          android:id="@+id/textEmpty"
+-          style="@style/Text.Body"
+-          android:layout_width="wrap_content"
+-          android:layout_height="wrap_content"
+-          android:layout_gravity="center"
+-          android:textSize="16sp" />
+-    </FrameLayout>
+-  </LinearLayout>
+-</LinearLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+deleted file mode 100644
+index 4e26560..0000000
+--- a/app/src/main/res/layout/activity_main.xml
++++ /dev/null
+@@ -1,19 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    android:id="@+id/main"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent"
+-    tools:context=".activities.MainActivity">
+-
+-    <TextView
+-        android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        android:text="Hello World!"
+-        app:layout_constraintBottom_toBottomOf="parent"
+-        app:layout_constraintEnd_toEndOf="parent"
+-        app:layout_constraintStart_toStartOf="parent"
+-        app:layout_constraintTop_toTopOf="parent" />
+-
+-</androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+diff --git a/app/src/main/res/layout/activity_lab_staff_dashboard.xml b/app/src/main/res/layout/activity_staff_dashboard.xml
+similarity index 94%
+rename from app/src/main/res/layout/activity_lab_staff_dashboard.xml
+rename to app/src/main/res/layout/activity_staff_dashboard.xml
+index 0136461..7511d9a 100644
+--- a/app/src/main/res/layout/activity_lab_staff_dashboard.xml
++++ b/app/src/main/res/layout/activity_staff_dashboard.xml
+@@ -6,7 +6,7 @@
+     android:background="@color/header"
+     android:fitsSystemWindows="true"
+     android:orientation="vertical"
+-    tools:context=".activities.LabStaffDashboardActivity">
++    tools:context=".activities.StaffDashboardActivity">
+ 
+   <LinearLayout
+       android:layout_width="match_parent"
+@@ -15,10 +15,10 @@
+       android:padding="20dp">
+ 
+     <TextView
++        android:id="@+id/textTitle"
+         style="@style/Text.Title"
+         android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        android:text="Lab Staff Dashboard" />
++        android:layout_height="wrap_content" />
+ 
+     <TextView
+         android:id="@+id/textWelcome"
+diff --git a/app/src/main/res/values-night/themes.xml b/app/src/main/res/values-night/themes.xml
+deleted file mode 100644
+index 658bce8..0000000
+--- a/app/src/main/res/values-night/themes.xml
++++ /dev/null
+@@ -1,7 +0,0 @@
+-<resources xmlns:tools="http://schemas.android.com/tools">
+-    <!-- Base application theme. -->
+-    <style name="Base.Theme.BoardLink" parent="Theme.Material3.DayNight.NoActionBar">
+-        <!-- Customize your dark theme here. -->
+-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+-    </style>
+-</resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values/colors.xml b/app/src/main/res/values/colors.xml
+index 0f0ca0d..a1ae55f 100644
+--- a/app/src/main/res/values/colors.xml
++++ b/app/src/main/res/values/colors.xml
+@@ -7,5 +7,4 @@
+     <color name="white">#FFFFFF</color>
+     <color name="text_dark">#14403D</color>
+     <color name="text_muted">#6B7F7C</color>
+-    <color name="error">#B3261E</color>
+ </resources>
+\ No newline at end of file
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index b640ceb..499d099 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -7,8 +7,6 @@ junitVersion = "1.3.0"
+ espressoCore = "3.7.0"
+ appcompat = "1.8.0"
+ material = "1.14.0"
+-activityKtx = "1.13.0"
+-constraintlayout = "2.2.2"
+ 
+ [libraries]
+ androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+@@ -17,11 +15,7 @@ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "j
+ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+ androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+ material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+-androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+-androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+ 
+-#[plugins]
+-#android-application = { id = "com.android.application", version.ref = "agp" }
+ [plugins]
+ android-application = { id = "com.android.application", version.ref = "agp" }
+ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+\ No newline at end of file

@@ -7,5 +7,8 @@
     <color name="white">#FFFFFF</color>
     <color name="text_dark">#14403D</color>
     <color name="text_muted">#6B7F7C</color>
+    <color name="status_available">#2E7D32</color>
+    <color name="status_limited">#E69100</color>
+    <color name="status_unavailable">#C62828</color>
     <color name="error">#B3261E</color>
 </resources>

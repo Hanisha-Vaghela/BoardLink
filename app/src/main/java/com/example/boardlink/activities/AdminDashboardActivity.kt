@@ -56,7 +56,7 @@ class AdminDashboardActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        Nav.checkRole(this, "ADMIN")
+        Nav.checkRole(this, "ADMIN",binding.textWelcome)
         Nav.showWelcome(binding.textWelcome)
         loadUsers()
     }
