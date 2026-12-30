@@ -1,5 +1,6 @@
 package com.example.boardlink.activities
 
+import android.R
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -16,6 +17,15 @@ class DeveloperDashboardActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDeveloperDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.btnHardwareInventory.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    HardwareInventoryActivity::class.java
+                )
+            )
+        }
 
         binding.buttonProfile.setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))

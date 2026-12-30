@@ -78,12 +78,24 @@
             android:name=".activities.BoardFamilyDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <!-- <activity -->
-        <!-- android:name=".activities.StaffDashboardActivity" -->
-        <!-- android:exported="false" -->
-        <!-- android:windowSoftInputMode="adjustResize" /> -->
+         <activity
+         android:name=".activities.StaffDashboardActivity"
+         android:exported="false"
+         android:windowSoftInputMode="adjustResize" />
+<!--        <activity-->
+<!--            android:name=".activities.StaffDashboardActivity"-->
+<!--            android:exported="false"-->
+<!--            android:windowSoftInputMode="adjustResize" />-->
         <activity
-            android:name=".activities.StaffDashboardActivity"
+            android:name=".activities.HardwareInventoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.AddHardwareActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.HardwareDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

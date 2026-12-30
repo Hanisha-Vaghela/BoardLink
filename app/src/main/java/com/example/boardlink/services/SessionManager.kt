@@ -4,7 +4,7 @@ import android.content.Context
 import com.example.boardlink.models.Role
 import com.example.boardlink.models.User
 
-/** Remembers who is logged in, so the app can restore the session. */
+//Remembers who is logged in, so the app can restore the session.
 class SessionManager(context: Context) {
     private val prefs = context.getSharedPreferences("session", Context.MODE_PRIVATE)
 
@@ -17,7 +17,7 @@ class SessionManager(context: Context) {
             .apply()
     }
 
-    /** The logged-in user, or null if nobody is logged in. */
+    //The logged-in user, or null if nobody is logged in.
     val user: User?
         get() {
             val role = prefs.getString("role", null) ?: return null
