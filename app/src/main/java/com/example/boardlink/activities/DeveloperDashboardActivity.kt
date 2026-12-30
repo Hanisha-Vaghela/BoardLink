@@ -1,16 +1,21 @@
 package com.example.boardlink.activities
 
-import android.R
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.example.boardlink.databinding.ActivityDeveloperDashboardBinding
+import com.example.boardlink.models.HardwareItem
 import com.example.boardlink.utils.Nav
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 
 class DeveloperDashboardActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDeveloperDashboardBinding
+    private val db = FirebaseFirestore.getInstance()
+    private var listener: ListenerRegistration? = null
     private val menuItems = listOf("Board Families", "Requests", "Bookings")
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,12 +24,7 @@ class DeveloperDashboardActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnHardwareInventory.setOnClickListener {
-            startActivity(
-                Intent(
-                    this,
-                    HardwareInventoryActivity::class.java
-                )
-            )
+            startActivity(Intent(this, HardwareInventoryActivity::class.java))
         }
 
         binding.buttonProfile.setOnClickListener {
@@ -50,7 +50,21 @@ class DeveloperDashboardActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         Nav.checkRole(this, "DEVELOPER", binding.textWelcome)
-        Nav.showWelcome(binding.textWelcome)
+
+        // Live hardware summary: changes made by Admin / Lab Staff show up here by themselves
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
+        listener = db.collection(HardwareItem.COLLECTION).addSnapshotListener { snap, e ->
+            if (e != null || snap == null) return@addSnapshotListener
+            val items = snap.documents
+                .mapNotNull { HardwareItem.from(it) }
+                .filter { it.visibleTo("DEVELOPER", uid) }
+            binding.textSummary.text = "Hardware: " + HardwareItem.summary(items)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        listener?.remove()
     }
 
     private fun showEmpty(item: String) {

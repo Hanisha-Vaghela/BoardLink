@@ -41,10 +41,13 @@ class HardwareAdapter(
         val item = items[position]
 
         holder.name.text = item.hardwareName
-        holder.model.text = "Model: ${item.model}"
+        holder.model.text = "Model: ${item.model} • ID: ${item.serialNumber}"
         holder.protocol.text = "Protocol: ${item.protocol}"
         holder.availability.text = item.availabilityStatus
-        holder.maintenance.text = item.maintenanceStatus
+        var maintenance = item.maintenanceStatus
+        if (item.approvalStatus == "PENDING") maintenance += " • Pending approval"
+        if (item.archived) maintenance += " • Archived"
+        holder.maintenance.text = maintenance
 
         holder.itemView.setOnClickListener {
             onItemClick(item)

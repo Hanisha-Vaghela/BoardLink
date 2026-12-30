@@ -98,6 +98,20 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp" />
 
+            <!-- Shown only to Admin and Lab Staff (set in Kotlin) -->
+            <Button
+                android:id="@+id/buttonEdit"
+                style="@style/Button.Primary"
+                android:text="Edit board family"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonArchive"
+                style="@style/Button.Primary"
+                android:layout_marginTop="10dp"
+                android:text="Archive board family"
+                android:visibility="gone" />
+
             <include
                 android:id="@+id/loadingView"
                 layout="@layout/component_loading" />

@@ -14,12 +14,67 @@
         android:textStyle="bold"
         android:textColor="#172554"/>
 
+    <TextView
+        android:id="@+id/tvSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="13sp"/>
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Search name, model or serial number"
+        android:inputType="text"
+        android:maxLines="1"/>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/spinnerFamilyFilter"
+                android:layout_width="170dp"
+                android:layout_height="48dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerProtocolFilter"
+                android:layout_width="150dp"
+                android:layout_height="48dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerAvailabilityFilter"
+                android:layout_width="170dp"
+                android:layout_height="48dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerMaintenanceFilter"
+                android:layout_width="180dp"
+                android:layout_height="48dp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <CheckBox
+        android:id="@+id/checkArchived"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show archived hardware"
+        android:visibility="gone"/>
+
     <Button
         android:id="@+id/btnAddHardware"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="+ Add Hardware"
-        android:layout_marginTop="16dp"/>
+        android:layout_marginTop="8dp"/>
 
     <TextView
         android:id="@+id/tvEmpty"
@@ -28,13 +83,14 @@
         android:text="No hardware available. Add your first hardware."
         android:gravity="center"
         android:padding="30dp"
-        android:visibility="visible"/>
+        android:visibility="gone"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerHardware"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:layout_marginTop="8dp"
         android:visibility="gone"/>
 
 </LinearLayout>

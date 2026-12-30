@@ -13,7 +13,8 @@ data class BoardFamily(
     val model: String,
     val protocol: String,
     val description: String,
-    val availability: String
+    val availability: String,
+    val archived: Boolean = false
 ) {
     val availabilityLabel get() = labelOf(availability)
 
@@ -43,7 +44,8 @@ data class BoardFamily(
             model = doc.getString("model") ?: "",
             protocol = doc.getString("protocol") ?: "",
             description = doc.getString("description") ?: "",
-            availability = doc.getString("availability") ?: "AVAILABLE"
+            availability = doc.getString("availability") ?: "AVAILABLE",
+            archived = doc.getBoolean("archived") ?: false
         )
 
         /** The data saved for a new board family (used by the form and the sample data). */
@@ -57,6 +59,7 @@ data class BoardFamily(
             "protocol" to protocol,
             "description" to description,
             "availability" to availability,
+            "archived" to false,
             "createdBy" to ownerId,
             "createdAt" to FieldValue.serverTimestamp(),
             "updatedAt" to FieldValue.serverTimestamp()

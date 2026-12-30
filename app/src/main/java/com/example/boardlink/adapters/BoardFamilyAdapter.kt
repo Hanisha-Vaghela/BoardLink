@@ -25,7 +25,7 @@ class BoardFamilyAdapter(private val onClick: (BoardFamily) -> Unit) :
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val family = items[position]
-        holder.binding.textName.text = family.name
+        holder.binding.textName.text = family.name + if (family.archived) " (archived)" else ""
         holder.binding.textModelProtocol.text = "${family.model} • ${family.protocol}"
         holder.binding.textAvailability.text = family.availabilityLabel
         holder.binding.textAvailability.setTextColor(family.availabilityColor(holder.itemView.context))

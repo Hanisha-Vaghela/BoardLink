@@ -26,6 +26,13 @@
             android:textStyle="bold"/>
 
         <TextView
+            android:id="@+id/tvDetailStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:textStyle="bold"/>
+
+        <TextView
             android:id="@+id/tvDetailModel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -60,6 +67,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="12dp"/>
+
+        <!-- The buttons below are shown only to Admin and Lab Staff (see showButtons in the Kotlin file) -->
+        <Button
+            android:id="@+id/btnApprove"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Approve hardware"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnMaintenance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Update maintenance status"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit hardware"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnArchive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Archive hardware"
+            android:visibility="gone"/>
 
     </LinearLayout>
 </ScrollView>
