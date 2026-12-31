@@ -2,57 +2,54 @@ package com.example.boardlink.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import com.example.boardlink.R
+import androidx.appcompat.app.AppCompatActivity
+import com.example.boardlink.databinding.ActivityHardwareDetailsBinding
 import com.example.boardlink.models.HardwareItem
 import com.example.boardlink.utils.Permissions
 import com.example.boardlink.utils.show
+import com.example.boardlink.utils.toast
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 
 /** Details of one hardware record. Admin and Lab Staff also get action buttons. */
-class HardwareDetailsActivity : BaseActivity() {
+class HardwareDetailsActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityHardwareDetailsBinding
     private val db = FirebaseFirestore.getInstance()
+
     private var hardwareId = ""
     private var role = ""
-    private var item: HardwareItem? = null
-
-    private lateinit var btnEdit: Button
-    private lateinit var btnApprove: Button
-    private lateinit var btnMaintenance: Button
-    private lateinit var btnArchive: Button
+    private var item: HardwareItem? = null // the record being shown
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hardware_details)
+        binding = ActivityHardwareDetailsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
+        // The list screen sends us the id of the record to show
         hardwareId = intent.getStringExtra("hardwareId") ?: ""
         if (hardwareId.isBlank()) {
-            Toast.makeText(this, "Hardware ID missing", Toast.LENGTH_SHORT).show()
+            toast("Hardware ID missing")
             finish()
             return
         }
 
-        btnEdit = findViewById(R.id.btnEdit)
-        btnApprove = findViewById(R.id.btnApprove)
-        btnMaintenance = findViewById(R.id.btnMaintenance)
-        btnArchive = findViewById(R.id.btnArchive)
+        binding.linkBack.setOnClickListener { finish() }
 
-        btnEdit.setOnClickListener {
+        // Edit opens the same form used for adding, with this record's id
+        binding.btnEdit.setOnClickListener {
             val intent = Intent(this, AddHardwareActivity::class.java)
             intent.putExtra("hardwareId", hardwareId)
             startActivity(intent)
         }
-        btnApprove.setOnClickListener {
+        binding.btnApprove.setOnClickListener {
             updateFields(mapOf("approvalStatus" to "APPROVED"), "Hardware approved")
         }
-        btnMaintenance.setOnClickListener { chooseMaintenance() }
-        btnArchive.setOnClickListener { confirmArchive() }
+        binding.btnMaintenance.setOnClickListener { chooseMaintenance() }
+        binding.btnArchive.setOnClickListener { confirmArchive() }
 
+        // The role decides which buttons are shown
         Permissions.loadRole { loadedRole ->
             role = loadedRole
             showButtons()
@@ -65,48 +62,50 @@ class HardwareDetailsActivity : BaseActivity() {
         loadHardware()
     }
 
+    /** Reads the record from Firestore and shows it on the screen. */
     private fun loadHardware() {
         db.collection(HardwareItem.COLLECTION).document(hardwareId).get()
             .addOnSuccessListener { doc ->
                 val loaded = HardwareItem.from(doc)
                 if (!doc.exists() || loaded == null) {
-                    Toast.makeText(this, "Hardware record not found", Toast.LENGTH_SHORT).show()
+                    toast("Hardware record not found")
                     finish()
                     return@addOnSuccessListener
                 }
                 item = loaded
 
-                findViewById<TextView>(R.id.tvDetailName).text = loaded.hardwareName
-                findViewById<TextView>(R.id.tvDetailModel).text = "Model: ${loaded.model}"
-                findViewById<TextView>(R.id.tvDetailBoard).text = "Board family: ${loaded.boardFamily}"
-                findViewById<TextView>(R.id.tvDetailProtocol).text = "Protocol: ${loaded.protocol}"
-                findViewById<TextView>(R.id.tvDetailSerial).text = "Serial / ID: ${loaded.serialNumber}"
-                findViewById<TextView>(R.id.tvDetailAvailability).text = "Availability: ${loaded.availabilityStatus}"
-                findViewById<TextView>(R.id.tvDetailMaintenance).text = "Maintenance: ${loaded.maintenanceStatus}"
+                binding.tvDetailName.text = loaded.hardwareName
+                binding.tvDetailModel.text = "Model: ${loaded.model}"
+                binding.tvDetailBoard.text = "Board family: ${loaded.boardFamily}"
+                binding.tvDetailProtocol.text = "Protocol: ${loaded.protocol}"
+                binding.tvDetailSerial.text = "Serial / ID: ${loaded.serialNumber}"
+                binding.tvDetailAvailability.text = "Availability: ${loaded.availabilityStatus}"
+                binding.tvDetailMaintenance.text = "Maintenance: ${loaded.maintenanceStatus}"
 
                 var status = if (loaded.approvalStatus == "PENDING") "Waiting for approval" else "Approved"
                 if (loaded.archived) status += " • Archived"
-                findViewById<TextView>(R.id.tvDetailStatus).text = "Status: $status"
+                binding.tvDetailStatus.text = "Status: $status"
 
                 showButtons()
             }
             .addOnFailureListener { error ->
-                Toast.makeText(this, "Unable to load details: ${error.message}", Toast.LENGTH_LONG).show()
+                toast("Unable to load details: ${error.message}")
             }
     }
 
     /** Buttons are shown only to Admin / Lab Staff, and only when they make sense. */
     private fun showButtons() {
-        val current = item ?: return
+        val current = item ?: return // wait until the record is loaded
         val manager = Permissions.canManage(role)
 
-        btnEdit.show(manager)
-        btnMaintenance.show(manager)
-        btnApprove.show(manager && current.approvalStatus != "APPROVED")
-        btnArchive.show(manager)
-        btnArchive.text = if (current.archived) "Restore hardware" else "Archive hardware"
+        binding.btnEdit.show(manager)
+        binding.btnMaintenance.show(manager)
+        binding.btnApprove.show(manager && current.approvalStatus != "APPROVED")
+        binding.btnArchive.show(manager)
+        binding.btnArchive.text = if (current.archived) "Restore hardware" else "Archive hardware"
     }
 
+    /** Shows a list of maintenance statuses to choose from. */
     private fun chooseMaintenance() {
         AlertDialog.Builder(this)
             .setTitle("Maintenance status")
@@ -119,6 +118,7 @@ class HardwareDetailsActivity : BaseActivity() {
             .show()
     }
 
+    /** Asks "are you sure?" before archiving or restoring. */
     private fun confirmArchive() {
         val archiving = item?.archived == false
         AlertDialog.Builder(this)
@@ -137,17 +137,18 @@ class HardwareDetailsActivity : BaseActivity() {
             .show()
     }
 
+    /** One helper for every change: saves the fields, then reloads the screen. */
     private fun updateFields(changes: Map<String, Any>, message: String) {
         val data = HashMap<String, Any>(changes)
         data["updatedAt"] = FieldValue.serverTimestamp()
 
         db.collection(HardwareItem.COLLECTION).document(hardwareId).update(data)
             .addOnSuccessListener {
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                toast(message)
                 loadHardware()
             }
             .addOnFailureListener { error ->
-                Toast.makeText(this, "Action failed: ${error.message}", Toast.LENGTH_LONG).show()
+                toast("Action failed: ${error.message}")
             }
     }
 }

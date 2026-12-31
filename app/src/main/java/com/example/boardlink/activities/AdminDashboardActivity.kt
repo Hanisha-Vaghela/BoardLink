@@ -21,7 +21,9 @@ class AdminDashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAdminDashboardBinding
     private val db = FirebaseFirestore.getInstance()
 
-    private val menuItems = listOf("Users", "Boards", "Requests", "Reports")
+    // CHANGED: "Boards" is now "Board Families" and "Hardware" is new
+//    private val menuItems = listOf("Users", "Board Families", "Hardware", "Requests")
+    private val menuItems = listOf("Users", "Board Families", "Hardware", "Requests", "Reports")
     private var currentTab = "Users"
     private val allUsers = mutableListOf<UserItem>()
     private val adapter = UserAdapter { user -> toggleStatus(user) }
@@ -45,9 +47,18 @@ class AdminDashboardActivity : AppCompatActivity() {
         for (item in menuItems) {
             val button = Button(this)
             button.text = item
+            // CHANGED: this click handler is the new code
             button.setOnClickListener {
-                currentTab = item
-                refresh()
+                when (item) {
+                    "Board Families" ->
+                        startActivity(Intent(this, BoardFamiliesActivity::class.java))
+                    "Hardware" ->
+                        startActivity(Intent(this, HardwareInventoryActivity::class.java))
+                    else -> {
+                        currentTab = item
+                        refresh()
+                    }
+                }
             }
             binding.menuBar.addView(button)
         }
@@ -56,7 +67,7 @@ class AdminDashboardActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        Nav.checkRole(this, "ADMIN",binding.textWelcome)
+        Nav.checkRole(this, "ADMIN", binding.textWelcome)
         Nav.showWelcome(binding.textWelcome)
         loadUsers()
     }

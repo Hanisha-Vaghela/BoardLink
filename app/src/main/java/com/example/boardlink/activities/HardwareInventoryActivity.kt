@@ -2,22 +2,17 @@ package com.example.boardlink.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.CheckBox
-import android.widget.EditText
-import android.widget.Spinner
-import android.widget.TextView
-import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.boardlink.R
 import com.example.boardlink.adapters.HardwareAdapter
+import com.example.boardlink.databinding.ActivityHardwareInventoryBinding
 import com.example.boardlink.models.HardwareItem
 import com.example.boardlink.utils.Permissions
 import com.example.boardlink.utils.onSelect
 import com.example.boardlink.utils.setItems
 import com.example.boardlink.utils.show
+import com.example.boardlink.utils.toast
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -26,17 +21,10 @@ import com.google.firebase.firestore.ListenerRegistration
  * Hardware list for every role.
  * Developers see approved hardware. Admin and Lab Staff also see pending and archived hardware.
  */
-class HardwareInventoryActivity : BaseActivity() {
+class HardwareInventoryActivity : AppCompatActivity() {
 
-    private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEmpty: TextView
-    private lateinit var tvSummary: TextView
-    private lateinit var etSearch: EditText
-    private lateinit var checkArchived: CheckBox
-    private lateinit var spinnerFamily: Spinner
-    private lateinit var spinnerProtocol: Spinner
-    private lateinit var spinnerAvailability: Spinner
-    private lateinit var spinnerMaintenance: Spinner
+    // binding gives direct access to every view in activity_hardware_inventory.xml
+    private lateinit var binding: ActivityHardwareInventoryBinding
     private lateinit var adapter: HardwareAdapter
 
     private val db = FirebaseFirestore.getInstance()
@@ -46,62 +34,60 @@ class HardwareInventoryActivity : BaseActivity() {
     private var allItems = listOf<HardwareItem>()         // everything from Firestore
     private val uid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
     private var role = ""
-    private var roleLoaded = false
-    private var dataLoaded = false
+    private var roleLoaded = false   // true when we know the user's role
+    private var dataLoaded = false   // true when Firestore data has arrived
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hardware_inventory)
+        binding = ActivityHardwareInventoryBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        recyclerView = findViewById(R.id.recyclerHardware)
-        tvEmpty = findViewById(R.id.tvEmpty)
-        tvSummary = findViewById(R.id.tvSummary)
-        etSearch = findViewById(R.id.etSearch)
-        checkArchived = findViewById(R.id.checkArchived)
-        spinnerFamily = findViewById(R.id.spinnerFamilyFilter)
-        spinnerProtocol = findViewById(R.id.spinnerProtocolFilter)
-        spinnerAvailability = findViewById(R.id.spinnerAvailabilityFilter)
-        spinnerMaintenance = findViewById(R.id.spinnerMaintenanceFilter)
-
-        recyclerView.layoutManager = LinearLayoutManager(this)
+        // List: tapping a row opens the details screen
         adapter = HardwareAdapter(shownList) { item ->
             val intent = Intent(this, HardwareDetailsActivity::class.java)
             intent.putExtra("hardwareId", item.id)
             startActivity(intent)
         }
-        recyclerView.adapter = adapter
+        binding.recyclerHardware.layoutManager = LinearLayoutManager(this)
+        binding.recyclerHardware.adapter = adapter
 
-        findViewById<Button>(R.id.btnAddHardware).setOnClickListener {
+        // Buttons
+        binding.linkBack.setOnClickListener { finish() }
+        binding.btnAddHardware.setOnClickListener {
             startActivity(Intent(this, AddHardwareActivity::class.java))
         }
 
         // Filters: the first item of each dropdown means "show everything"
-        spinnerFamily.setItems(listOf("All board families") + HardwareItem.FAMILIES)
-        spinnerProtocol.setItems(listOf("All protocols") + HardwareItem.PROTOCOLS)
-        spinnerAvailability.setItems(listOf("All availability") + HardwareItem.AVAILABILITY)
-        spinnerMaintenance.setItems(listOf("All maintenance") + HardwareItem.MAINTENANCE)
+        binding.spinnerFamilyFilter.setItems(listOf("All board families") + HardwareItem.FAMILIES)
+        binding.spinnerProtocolFilter.setItems(listOf("All protocols") + HardwareItem.PROTOCOLS)
+        binding.spinnerAvailabilityFilter.setItems(listOf("All availability") + HardwareItem.AVAILABILITY)
+        binding.spinnerMaintenanceFilter.setItems(listOf("All maintenance") + HardwareItem.MAINTENANCE)
 
-        etSearch.doAfterTextChanged { applyFilters() }
-        checkArchived.setOnCheckedChangeListener { _, _ -> applyFilters() }
-        spinnerFamily.onSelect { applyFilters() }
-        spinnerProtocol.onSelect { applyFilters() }
-        spinnerAvailability.onSelect { applyFilters() }
-        spinnerMaintenance.onSelect { applyFilters() }
+        // Every change in search or filters redraws the list
+        binding.etSearch.doAfterTextChanged { applyFilters() }
+        binding.checkArchived.setOnCheckedChangeListener { _, _ -> applyFilters() }
+        binding.spinnerFamilyFilter.onSelect { applyFilters() }
+        binding.spinnerProtocolFilter.onSelect { applyFilters() }
+        binding.spinnerAvailabilityFilter.onSelect { applyFilters() }
+        binding.spinnerMaintenanceFilter.onSelect { applyFilters() }
 
+        // Find out the role first. It decides what the user may see.
         Permissions.loadRole { loadedRole ->
             role = loadedRole
             roleLoaded = true
-            checkArchived.show(Permissions.canManage(role)) // only managers can see archived records
+            // only managers (Admin / Lab Staff) can see archived records
+            binding.checkArchived.show(Permissions.canManage(role))
             applyFilters()
         }
     }
 
+    // Start listening to Firestore when the screen becomes visible
     override fun onStart() {
         super.onStart()
         listener = db.collection(HardwareItem.COLLECTION)
             .addSnapshotListener { snapshot, error ->
                 if (error != null || snapshot == null) {
-                    Toast.makeText(this, "Failed to load inventory: ${error?.message}", Toast.LENGTH_LONG).show()
+                    toast("Failed to load inventory: ${error?.message}")
                     return@addSnapshotListener
                 }
                 allItems = snapshot.documents
@@ -112,6 +98,7 @@ class HardwareInventoryActivity : BaseActivity() {
             }
     }
 
+    // Stop listening when the screen is hidden (saves battery and data)
     override fun onStop() {
         super.onStop()
         listener?.remove()
@@ -119,17 +106,20 @@ class HardwareInventoryActivity : BaseActivity() {
 
     /** Step 1: what this role may see. Step 2: search and filters. Step 3: draw the list. */
     private fun applyFilters() {
+        // wait until both the role and the data are ready
         if (!dataLoaded || !roleLoaded) return
 
-        val showArchived = Permissions.canManage(role) && checkArchived.isChecked
+        // Step 1: records this user is allowed to see
+        val showArchived = Permissions.canManage(role) && binding.checkArchived.isChecked
         val visible = allItems.filter { it.visibleTo(role, uid) && (showArchived || !it.archived) }
-        tvSummary.text = HardwareItem.summary(visible)
+        binding.tvSummary.text = HardwareItem.summary(visible)
 
-        val query = etSearch.text.toString().trim().lowercase()
-        val family = spinnerFamily.selectedItemPosition   // 0 means "All"
-        val protocol = spinnerProtocol.selectedItemPosition
-        val availability = spinnerAvailability.selectedItemPosition
-        val maintenance = spinnerMaintenance.selectedItemPosition
+        // Step 2: apply search text and dropdown filters (position 0 means "All")
+        val query = binding.etSearch.text.toString().trim().lowercase()
+        val family = binding.spinnerFamilyFilter.selectedItemPosition
+        val protocol = binding.spinnerProtocolFilter.selectedItemPosition
+        val availability = binding.spinnerAvailabilityFilter.selectedItemPosition
+        val maintenance = binding.spinnerMaintenanceFilter.selectedItemPosition
 
         val shown = visible.filter { item ->
             val matchesSearch = query.isEmpty() ||
@@ -143,13 +133,14 @@ class HardwareInventoryActivity : BaseActivity() {
                     (maintenance == 0 || item.maintenanceStatus == HardwareItem.MAINTENANCE[maintenance - 1])
         }
 
+        // Step 3: draw the list, or show the empty message
         shownList.clear()
         shownList.addAll(shown)
         adapter.notifyDataSetChanged()
 
-        recyclerView.show(shown.isNotEmpty())
-        tvEmpty.show(shown.isEmpty())
-        tvEmpty.text = if (visible.isEmpty()) {
+        binding.recyclerHardware.show(shown.isNotEmpty())
+        binding.tvEmpty.show(shown.isEmpty())
+        binding.tvEmpty.text = if (visible.isEmpty()) {
             "No hardware available. Add your first hardware."
         } else {
             "No hardware matches your search or filters."

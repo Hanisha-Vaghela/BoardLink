@@ -37,16 +37,18 @@ android {
 }
 dependencies {
 
-//    firebase
-//    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+
+    // Firebase (one BoM controls all Firebase versions)
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
-    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("androidx.cardview:cardview:1.0.0")
-    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
-    implementation("com.google.firebase:firebase-firestore")
+
+//    firebase
+//    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+//    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

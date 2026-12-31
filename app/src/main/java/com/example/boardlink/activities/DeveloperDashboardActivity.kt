@@ -16,16 +16,14 @@ class DeveloperDashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDeveloperDashboardBinding
     private val db = FirebaseFirestore.getInstance()
     private var listener: ListenerRegistration? = null
-    private val menuItems = listOf("Board Families", "Requests", "Bookings")
+
+    // CHANGED: "Hardware Inventory" is now part of the menu list
+    private val menuItems = listOf("Board Families", "Hardware Inventory", "Requests", "Bookings")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDeveloperDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        binding.btnHardwareInventory.setOnClickListener {
-            startActivity(Intent(this, HardwareInventoryActivity::class.java))
-        }
 
         binding.buttonProfile.setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))
@@ -35,11 +33,14 @@ class DeveloperDashboardActivity : AppCompatActivity() {
         for (item in menuItems) {
             val button = Button(this)
             button.text = item
+            // CHANGED: when() so each menu item can open its own screen
             button.setOnClickListener {
-                if (item == "Board Families") {
-                    startActivity(Intent(this, BoardFamiliesActivity::class.java))
-                } else {
-                    showEmpty(item)
+                when (item) {
+                    "Board Families" ->
+                        startActivity(Intent(this, BoardFamiliesActivity::class.java))
+                    "Hardware Inventory" ->
+                        startActivity(Intent(this, HardwareInventoryActivity::class.java))
+                    else -> showEmpty(item)
                 }
             }
             binding.menuBar.addView(button)

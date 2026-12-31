@@ -1,177 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="@color/header"
     android:fillViewport="true"
-    android:clipToPadding="false">
+    android:fitsSystemWindows="true"
+    tools:context=".activities.HardwareDetailsActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/header"
             android:padding="20dp">
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Hardware Details"
-                style="@style/Text.Title"/>
-
-            <TextView
+                style="@style/Text.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Hardware information and management"
-                android:textSize="13sp"
-                android:textColor="@color/text_dark"/>
+                android:text="Hardware Details" />
 
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hardware information and management"
+                android:textColor="@color/text_dark" />
+
+            <TextView
+                android:id="@+id/linkBack"
+                style="@style/Text.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="0dp"
+                android:text="← Back" />
         </LinearLayout>
 
-        <!-- Content -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_panel"
-            android:padding="18dp">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- Hardware Information Card -->
-            <androidx.cardview.widget.CardView
-                xmlns:app="http://schemas.android.com/apk/res-auto"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardUseCompatPadding="true">
+                android:background="@drawable/bg_card"
+                android:elevation="3dp"
+                android:orientation="vertical"
+                android:padding="18dp">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/tvDetailName"
+                    style="@style/Text.Title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:textSize="22sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/status_available"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/tvDetailStatus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textStyle="bold"
-                        android:textSize="14sp"
-                        android:textColor="@color/status_available"/>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@color/surface" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginBottom="8dp"
-                        android:background="@color/surface"/>
+                <TextView
+                    android:id="@+id/tvDetailModel"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailModel"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="10dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailBoard"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailBoard"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="12dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailProtocol"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailProtocol"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="12dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailSerial"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailSerial"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="12dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailAvailability"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
 
-                    <TextView
-                        android:id="@+id/tvDetailAvailability"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="12dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
-
-                    <TextView
-                        android:id="@+id/tvDetailMaintenance"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="12dp"
-                        android:textSize="15sp"
-                        android:textColor="@color/text_dark"/>
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-            <!-- Management Actions -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Hardware Management"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_dark"/>
+                <TextView
+                    android:id="@+id/tvDetailMaintenance"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="10dp"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnApprove"
                 style="@style/Button.Primary"
                 android:text="Approve Hardware"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnMaintenance"
                 style="@style/Button.Primary"
+                android:layout_marginTop="12dp"
                 android:text="Update Maintenance Status"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnEdit"
                 style="@style/Button.Primary"
+                android:layout_marginTop="12dp"
                 android:text="Edit Hardware"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/btnArchive"
                 style="@style/Button.Primary"
+                android:layout_marginTop="12dp"
                 android:text="Archive Hardware"
-                android:visibility="gone"/>
-
+                android:visibility="gone" />
         </LinearLayout>
-
     </LinearLayout>
-
 </ScrollView>

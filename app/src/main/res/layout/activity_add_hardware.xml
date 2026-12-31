@@ -1,257 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FC">
+    android:background="@color/header"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".activities.AddHardwareActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/tvTitle"
-            android:text="Add Hardware"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#172554"
-            android:layout_marginBottom="20dp"/>
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <EditText
-            android:id="@+id/etHardwareName"
+            <TextView
+                android:id="@+id/tvTitle"
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Hardware" />
+
+            <TextView
+                android:id="@+id/linkBack"
+                style="@style/Text.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="0dp"
+                android:text="← Back" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Hardware Name"
-            android:inputType="textCapSentences"/>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        <EditText
-            android:id="@+id/etModel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Model"
-            android:inputType="text"/>
+            <EditText
+                android:id="@+id/etHardwareName"
+                style="@style/Field"
+                android:layout_marginTop="0dp"
+                android:hint="Hardware name"
+                android:inputType="textCapSentences" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Board Family"/>
+            <EditText
+                android:id="@+id/etModel"
+                style="@style/Field"
+                android:hint="Model"
+                android:inputType="text" />
 
-        <Spinner
-            android:id="@+id/spinnerBoardFamily"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <EditText
+                android:id="@+id/etSerialNumber"
+                style="@style/Field"
+                android:hint="Serial number / unique ID"
+                android:inputType="text" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Protocol"
-            android:layout_marginTop="12dp"/>
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Board family" />
 
-        <Spinner
-            android:id="@+id/spinnerProtocol"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <Spinner
+                android:id="@+id/spinnerBoardFamily"
+                style="@style/Dropdown" />
 
-        <EditText
-            android:id="@+id/etSerialNumber"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Serial Number / Unique ID"
-            android:inputType="text"/>
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Protocol" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Availability Status"
-            android:layout_marginTop="12dp"/>
+            <Spinner
+                android:id="@+id/spinnerProtocol"
+                style="@style/Dropdown" />
 
-        <Spinner
-            android:id="@+id/spinnerAvailability"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Availability status" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Maintenance Status"
-            android:layout_marginTop="12dp"/>
+            <Spinner
+                android:id="@+id/spinnerAvailability"
+                style="@style/Dropdown" />
 
-        <Spinner
-            android:id="@+id/spinnerMaintenance"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Maintenance status" />
 
-        <Button
-            android:id="@+id/btnSaveHardware"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Save Hardware"
-            android:layout_marginTop="24dp"/>
+            <Spinner
+                android:id="@+id/spinnerMaintenance"
+                style="@style/Dropdown" />
 
+            <Button
+                android:id="@+id/btnSaveHardware"
+                style="@style/Button.Primary"
+                android:layout_marginTop="24dp"
+                android:text="Save hardware" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
-
-
-<!--    <?xml version="1.0" encoding="utf-8"?>-->
-<!--<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--android:layout_width="match_parent"-->
-<!--android:layout_height="match_parent"-->
-<!--android:background="#F7F8FC"-->
-<!--android:fillViewport="true">-->
-
-<!--<LinearLayout-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="wrap_content"-->
-<!--    android:orientation="vertical"-->
-<!--    android:padding="20dp">-->
-
-<!--    &lt;!&ndash; Header &ndash;&gt;-->
-
-<!--    <TextView-->
-<!--        android:id="@+id/tvTitle"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Add Hardware"-->
-<!--        android:textColor="#172554"-->
-<!--        android:textSize="25sp"-->
-<!--        android:textStyle="bold"-->
-<!--        android:layout_marginBottom="6dp"/>-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Enter hardware information below"-->
-<!--        android:textColor="#64748B"-->
-<!--        android:textSize="14sp"-->
-<!--        android:layout_marginBottom="22dp"/>-->
-
-<!--    &lt;!&ndash; Hardware Information &ndash;&gt;-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Hardware Information"-->
-<!--        android:textColor="#172554"-->
-<!--        android:textSize="17sp"-->
-<!--        android:textStyle="bold"-->
-<!--        android:layout_marginBottom="12dp"/>-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/etHardwareId"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Hardware ID (e.g. HW001)"-->
-<!--        android:inputType="textCapCharacters"-->
-<!--        android:singleLine="true"/>-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/etHardwareName"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Hardware Name"-->
-<!--        android:inputType="textCapSentences"-->
-<!--        android:singleLine="true"/>-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Category"-->
-<!--        android:textColor="#334155"-->
-<!--        android:layout_marginTop="12dp"/>-->
-
-<!--    <Spinner-->
-<!--        android:id="@+id/spinnerCategory"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="48dp"/>-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/etBrand"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Brand (e.g. Dell, HP, Cisco)"-->
-<!--        android:inputType="textCapWords"-->
-<!--        android:singleLine="true"/>-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/etModel"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Model Number"-->
-<!--        android:inputType="text"-->
-<!--        android:singleLine="true"/>-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/etSerialNumber"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Serial Number / Unique ID"-->
-<!--        android:inputType="text"-->
-<!--        android:singleLine="true"/>-->
-
-<!--    &lt;!&ndash; Assignment Details &ndash;&gt;-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Assignment Details"-->
-<!--        android:textColor="#172554"-->
-<!--        android:textSize="17sp"-->
-<!--        android:textStyle="bold"-->
-<!--        android:layout_marginTop="24dp"-->
-<!--        android:layout_marginBottom="12dp"/>-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Hardware Status"-->
-<!--        android:textColor="#334155"/>-->
-
-<!--    <Spinner-->
-<!--        android:id="@+id/spinnerStatus"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="48dp"/>-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Lab Number"-->
-<!--        android:textColor="#334155"-->
-<!--        android:layout_marginTop="12dp"/>-->
-
-<!--    <Spinner-->
-<!--        android:id="@+id/spinnerLabNumber"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="48dp"/>-->
-
-<!--    <TextView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Assigned To"-->
-<!--        android:textColor="#334155"-->
-<!--        android:layout_marginTop="12dp"/>-->
-
-<!--    <Spinner-->
-<!--        android:id="@+id/spinnerAssignedTo"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="48dp"/>-->
-
-<!--    &lt;!&ndash; Save Button &ndash;&gt;-->
-
-<!--    <Button-->
-<!--        android:id="@+id/btnSaveHardware"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="52dp"-->
-<!--        android:text="Save Hardware"-->
-<!--        android:textSize="16sp"-->
-<!--        android:textStyle="bold"-->
-<!--        android:textColor="#FFFFFF"-->
-<!--        android:backgroundTint="#14504C"-->
-<!--        android:layout_marginTop="28dp"-->
-<!--        android:layout_marginBottom="20dp"/>-->
-
-<!--</LinearLayout>-->
-
-<!--</ScrollView>-->

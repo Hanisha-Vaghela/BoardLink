@@ -24,6 +24,7 @@ class BoardFamilyDetailActivity : AppCompatActivity() {
     private var role = ""
     private var family: BoardFamily? = null
 
+    //run once setup the screen
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBoardFamilyDetailBinding.inflate(layoutInflater)

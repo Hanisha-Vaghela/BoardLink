@@ -17,10 +17,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 
-/**
- * List of board families with search and filters.
- * Everyone can view. Only Admin and Lab Staff can add, and see archived families.
- */
+ // Everyone can view. Only Admin and Lab Staff can add, and see archived families.
+
 class BoardFamiliesActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBoardFamiliesBinding
@@ -43,7 +41,7 @@ class BoardFamiliesActivity : AppCompatActivity() {
         binding = ActivityBoardFamiliesBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.recyclerFamilies.layoutManager = LinearLayoutManager(this)
+        binding.recyclerFamilies.layoutManager = LinearLayoutManager(this) //vertically
         binding.recyclerFamilies.adapter = adapter
 
         binding.linkBack.setOnClickListener { finish() }
@@ -58,7 +56,7 @@ class BoardFamiliesActivity : AppCompatActivity() {
             listOf("All availability") + BoardFamily.AVAILABILITY.map { BoardFamily.labelOf(it) }
         )
         binding.inputSearch.doAfterTextChanged { applyFilters() }
-        binding.checkArchived.setOnCheckedChangeListener { _, _ -> applyFilters() }
+        binding.checkArchived.setOnCheckedChangeListener { _, _ -> applyFilters() } // Receives two parameter but we are not using them
         binding.spinnerProtocol.onSelect { applyFilters() }
         binding.spinnerAvailability.onSelect { applyFilters() }
 

@@ -8,11 +8,8 @@ import com.example.boardlink.models.BoardFamily
 
 class BoardFamilyAdapter(private val onClick: (BoardFamily) -> Unit) :
     RecyclerView.Adapter<BoardFamilyAdapter.Holder>() {
-
     private var items: List<BoardFamily> = emptyList()
-
     class Holder(val binding: ItemBoardFamilyBinding) : RecyclerView.ViewHolder(binding.root)
-
     fun submit(list: List<BoardFamily>) {
         items = list
         notifyDataSetChanged()
