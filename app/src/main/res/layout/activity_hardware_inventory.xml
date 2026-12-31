@@ -1,96 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#F7F8FC">
+    android:background="@color/surface">
 
-    <TextView
+    <!-- Header -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hardware Inventory"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        android:textColor="#172554"/>
+        android:orientation="vertical"
+        android:background="@color/header"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="18dp">
 
-    <TextView
-        android:id="@+id/tvSummary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textSize="13sp"/>
-
-    <EditText
-        android:id="@+id/etSearch"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:hint="Search name, model or serial number"
-        android:inputType="text"
-        android:maxLines="1"/>
-
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:text="Hardware Inventory"
+            style="@style/Text.Title"
+            android:textSize="24sp"/>
 
-            <Spinner
-                android:id="@+id/spinnerFamilyFilter"
-                android:layout_width="170dp"
-                android:layout_height="48dp"/>
+        <TextView
+            android:id="@+id/tvSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="13sp"
+            android:textColor="@color/text_dark"/>
 
-            <Spinner
-                android:id="@+id/spinnerProtocolFilter"
-                android:layout_width="150dp"
-                android:layout_height="48dp"/>
+    </LinearLayout>
 
-            <Spinner
-                android:id="@+id/spinnerAvailabilityFilter"
-                android:layout_width="170dp"
-                android:layout_height="48dp"/>
-
-            <Spinner
-                android:id="@+id/spinnerMaintenanceFilter"
-                android:layout_width="180dp"
-                android:layout_height="48dp"/>
-        </LinearLayout>
-    </HorizontalScrollView>
-
-    <CheckBox
-        android:id="@+id/checkArchived"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Show archived hardware"
-        android:visibility="gone"/>
-
-    <Button
-        android:id="@+id/btnAddHardware"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="+ Add Hardware"
-        android:layout_marginTop="8dp"/>
-
-    <TextView
-        android:id="@+id/tvEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="No hardware available. Add your first hardware."
-        android:gravity="center"
-        android:padding="30dp"
-        android:visibility="gone"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerHardware"
+    <!-- Main Content -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:visibility="gone"/>
+        android:orientation="vertical"
+        android:background="@drawable/bg_panel"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="8dp">
+
+        <!-- Add Hardware -->
+        <Button
+            android:id="@+id/btnAddHardware"
+            style="@style/Button.Primary"
+            android:layout_marginTop="0dp"
+            android:text="+ Add Hardware"/>
+
+        <!-- Search -->
+        <EditText
+            android:id="@+id/etSearch"
+            style="@style/Field"
+            android:layout_marginTop="14dp"
+            android:hint="Search name, model or serial number"
+            android:inputType="text"
+            android:maxLines="1"/>
+
+        <!-- Filters -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Spinner
+                    android:id="@+id/spinnerFamilyFilter"
+                    style="@style/Dropdown"
+                    android:layout_width="160dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerProtocolFilter"
+                    style="@style/Dropdown"
+                    android:layout_width="145dp"
+                    android:layout_marginStart="8dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerAvailabilityFilter"
+                    style="@style/Dropdown"
+                    android:layout_width="155dp"
+                    android:layout_marginStart="8dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerMaintenanceFilter"
+                    style="@style/Dropdown"
+                    android:layout_width="165dp"
+                    android:layout_marginStart="8dp"/>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <!-- Archived Hardware -->
+        <CheckBox
+            android:id="@+id/checkArchived"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Show archived hardware"
+            android:textColor="@color/text_dark"
+            android:buttonTint="@color/primary"
+            android:visibility="gone"/>
+
+        <!-- Empty State -->
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="30dp"
+            android:text="No hardware available.\nAdd your first hardware."
+            android:textColor="@color/text_muted"
+            android:textSize="15sp"
+            android:visibility="gone"/>
+
+        <!-- Hardware List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerHardware"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
 
 </LinearLayout>
